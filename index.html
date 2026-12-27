@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber - Ride</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            color: #000;
+            padding-bottom: 75px;
+        }
+
+        /* Main Navbar */
+        .main-navbar {
+            background-color: #000;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-navbar .navbar-brand {
+            color: white;
+            font-size: 27px;
+        }
+
+        .main-navbar .nav-link {
+            color: white;
+            background-color: #171717;
+            border-radius: 30px;
+            padding: 12px 18px;
+            margin-right: 5px;
+            font-weight: 500;
+        }
+
+        .main-navbar .nav-link:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            background-color: #171717;
+            padding: 12px 18px;
+            border-radius: 30px;
+        }
+
+        .nav-right .signup {
+            background-color: white;
+            color: black;
+        }
+
+        /* Second Navbar */
+        .second-navbar {
+            background-color: white;
+            padding: 18px 0;
+        }
+
+        .second-navbar h3 {
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .second-navbar a {
+            text-decoration: none;
+            color: #666;
+            margin-left: 22px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 45px 0;
+        }
+
+        .hero h1 {
+            font-size: 60px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .pickup-button {
+            background-color: #f5f5f5;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 22px;
+            margin-bottom: 25px;
+            font-size: 18px;
+        }
+
+        .ride-input {
+            background-color: #f5f5f5;
+            border: none;
+            padding: 20px;
+            font-size: 18px;
+        }
+
+        .hero .input-group {
+            margin-bottom: 15px;
+        }
+
+        .hero .input-group-text {
+            background-color: #f5f5f5;
+            border: none;
+            padding-left: 20px;
+        }
+
+        .hero-button {
+            background-color: #000;
+            color: white;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .hero-button:hover {
+            background-color: #333;
+            color: white;
+        }
+
+        /* Offer Banner */
+        .offer-banner {
+            background-color: #ff914d;
+            padding: 20px;
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 40px;
+        }
+
+        /* Common Sections */
+        .section-title {
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        /* Services */
+        .service-card {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            height: 100%;
+        }
+
+        .service-card img {
+            width: 100px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        /* Reserve Section */
+        .reserve-section {
+            background-color: #a4d3d8;
+            padding: 30px;
+            border-radius: 10px;
+            min-height: 350px;
+        }
+
+        .reserve-section h2 {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .reserve-section img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .reserve-section input {
+            padding: 13px;
+        }
+
+        /* Black Sections */
+        .black-section {
+            background-color: #000;
+            color: white;
+            padding: 65px 0;
+        }
+
+        .black-section img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        /* Feature Cards */
+        .feature-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .feature-card {
+            margin-bottom: 20px;
+        }
+
+        /* FAQ */
+        .faq-section .accordion-button {
+            background-color: white;
+            color: black;
+            font-weight: 500;
+        }
+
+        .faq-section .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        /* Download Section */
+        .download-section {
+            background-color: #f5f5f5;
+            padding: 50px 0;
+        }
+
+        .download-card {
+            background-color: white;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            height: 100%;
+        }
+
+        .download-card img {
+            width: 100px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: black;
+            color: white;
+            padding: 60px 0 100px;
+        }
+
+        footer h5 {
+            margin-bottom: 25px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-icon {
+            background-color: #171717;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 20px;
+            color: white;
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            margin-right: 2px;
+        }
+
+        .footer-button {
+            background-color: #171717;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .store-image {
+            width: 160px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        /* Fixed Bottom See Prices */
+        .fixed-price-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            padding: 8px 10px;
+            z-index: 1100;
+        }
+
+        .fixed-price-bar button {
+            width: 100%;
+            background-color: #111;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 10px;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 768px) {
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero img {
+                height: 280px;
+                margin-top: 25px;
+            }
+
+            .second-navbar .nav-links {
+                display: none;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+                margin-top: 15px;
+            }
+
+            .main-navbar .navbar-nav {
+                margin-top: 15px;
+            }
+
+            .main-navbar .nav-link {
+                display: inline-block;
+                margin-bottom: 8px;
+            }
+
+            .black-section {
+                text-align: center;
+            }
+
+            .black-section img {
+                margin-top: 25px;
+            }
+
+            .reserve-section h2 {
+                font-size: 25px;
+            }
+
+            .reserve-section img {
+                height: 220px;
+                margin-top: 20px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Black Navbar -->
+    <header class="main-navbar">
+
+        <nav class="navbar navbar-expand-md p-2">
+
+            <div class="container">
+
+                <a class="navbar-brand" href="#">Uber</a>
+
+                <button class="navbar-toggler bg-light" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarContent">
+
+                    <ul class="navbar-nav ms-4 me-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Ride</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Drive</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Travel</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Business</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">About
+                                <i class="fa-solid fa-chevron-down ms-2"></i>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <div class="nav-right">
+
+                        <a href="#">
+                            <i class="fa-solid fa-globe me-2"></i> EN
+                        </a>
+
+                        <a href="#">Help</a>
+
+                        <a href="#">Log in</a>
+
+                        <a href="#" class="signup">Sign up</a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Second Navigation -->
+    <div class="second-navbar">
+
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <h3>Ride</h3>
+
+            <div class="nav-links">
+
+                <a href="#">Request a ride</a>
+
+                <a href="#">Reserve a ride</a>
+
+                <a href="#">See prices</a>
+
+                <a href="#">Explore ride options</a>
+
+                <a href="#">Airport rides</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Hero Section -->
+    <div class="container hero">
+
+        <div class="row align-items-center">
+
+            <div class="col-12 col-md-6">
+
+                <p class="fw-bold fs-5">
+                    <i class="fa-solid fa-location-dot me-2"></i>
+                    Vijayawada, IN
+                    <a href="#" class="text-dark ms-2">Change city</a>
+                </p>
+
+                <h1>Request a ride</h1>
+
+                <button class="pickup-button">
+                    <i class="fa-solid fa-clock me-2"></i>
+                    Pickup now
+                    <i class="fa-solid fa-chevron-down ms-2"></i>
+                </button>
+
+                <form>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text ride-input">
+                            <i class="fa-solid fa-circle-dot"></i>
+                        </span>
+
+                        <input type="text" class="form-control ride-input"
+                            placeholder="Pickup location">
+
+                        <span class="input-group-text ride-input">
+                            <i class="fa-solid fa-location-arrow"></i>
+                        </span>
+
+                    </div>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text ride-input">
+                            <i class="fa-solid fa-square"></i>
+                        </span>
+
+                        <input type="text" class="form-control ride-input"
+                            placeholder="Dropoff location">
+
+                    </div>
+
+                    <button type="button" class="hero-button">
+                        See prices
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="col-12 col-md-6">
+
+                <img src="https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=1344/height=896/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8xOWIxYmI1OS1lMzJmLTRjM2EtYTk0Zi1jYzQyYjlkMDEyOGEucG5n"
+                    alt="Uber ride illustration">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Offer Banner -->
+    <div class="container">
+
+        <div class="offer-banner">
+
+            <i class="fa-solid fa-tag me-2"></i>
+
+            First ride free. Valid within 14 days of signup. T&Cs apply*
+
+        </div>
+
+    </div>
+
+    <!-- Explore Services -->
+    <div class="container py-5">
+
+        <h2 class="section-title">Explore what you can do with Uber</h2>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5>Ride</h5>
+                        <p class="small">Get affordable rides whenever you need them.</p>
+                        <a href="#" class="text-dark fw-bold">Details →</a>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d"
+                        alt="Ride">
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5>Reserve</h5>
+                        <p class="small">Plan your ride and book it in advance.</p>
+                        <a href="#" class="text-dark fw-bold">Details →</a>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2"
+                        alt="Reserve">
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5>Intercity</h5>
+                        <p class="small">Travel between cities comfortably.</p>
+                        <a href="#" class="text-dark fw-bold">Details →</a>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+                        alt="Intercity">
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5>Package</h5>
+                        <p class="small">Send packages to your destination.</p>
+                        <a href="#" class="text-dark fw-bold">Details →</a>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f"
+                        alt="Package">
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5>Rentals</h5>
+                        <p class="small">Book a car for multiple hours.</p>
+                        <a href="#" class="text-dark fw-bold">Details →</a>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7"
+                        alt="Rentals">
+
+                </div>
+
+            </div>
+
+            <div class="col">
+
+                <div class="service-card d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <h5>Bike</h5>
+                        <p class="small">Choose a quick and convenient ride.</p>
+                        <a href="#" class="text-dark fw-bold">Details →</a>
+                    </div>
+
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39"
+                        alt="Bike">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Plan for Later -->
+    <div class="container py-5">
+
+        <h2 class="section-title">Plan for later</h2>
+
+        <div class="row align-items-center g-4">
+
+            <div class="col-12 col-md-8">
+
+                <div class="reserve-section">
+
+                    <div class="row align-items-center">
+
+                        <div class="col-12 col-md-6">
+
+                            <h2>Get your ride right with Uber Reserve</h2>
+
+                            <h5>Choose date and time</h5>
+
+                            <div class="row g-2 mb-3">
+
+                                <div class="col-6">
+
+                                    <label>Date</label>
+
+                                    <input type="date" class="form-control">
+
+                                </div>
+
+                                <div class="col-6">
+
+                                    <label>Time</label>
+
+                                    <input type="time" class="form-control">
+
+                                </div>
+
+                            </div>
+
+                            <button class="btn btn-dark w-100 py-3">
+                                Next
+                            </button>
+
+                        </div>
+
+                        <div class="col-12 col-md-6">
+
+                            <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d"
+                                alt="Watch and calendar">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <h4 class="fw-bold">Benefits</h4>
+
+                <p>
+                    <i class="fa-solid fa-calendar-check me-2"></i>
+                    Choose a pickup time that works for you.
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-clock me-2"></i>
+                    Schedule your ride in advance.
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-car me-2"></i>
+                    Travel comfortably and conveniently.
+                </p>
+
+                <a href="#" class="text-dark">See terms</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Uber One -->
+    <div class="black-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-12 col-md-6">
+
+                    <h1 class="fw-bold">Uber One</h1>
+
+                    <p class="fs-5">
+                        Get membership benefits, special savings
+                        and a better way to travel.
+                    </p>
+
+                    <button class="btn btn-light rounded-pill px-4">
+                        Try it now
+                    </button>
+
+                </div>
+
+                <div class="col-12 col-md-6">
+
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64"
+                        alt="Uber One benefits">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Ride With Friends -->
+    <div class="container py-5">
+
+        <div class="row align-items-center">
+
+            <div class="col-12 col-md-6">
+
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac"
+                    class="w-100 rounded" alt="Friends travelling together">
+
+            </div>
+
+            <div class="col-12 col-md-6">
+
+                <h2 class="fw-bold">Ride with friends seamlessly</h2>
+
+                <p>
+                    Riding with friends just got easier.
+                    Set up a group ride in the Uber app,
+                    invite your friends and arrive together.
+                </p>
+
+                <a href="#" class="text-dark fw-bold">Learn more →</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Travel Features -->
+    <div class="container py-5">
+
+        <h2 class="section-title">Use the Uber app to help you travel your way</h2>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-4">
+
+                <div class="feature-card">
+
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+                        alt="Ride options">
+
+                    <h5 class="fw-bold mt-3">Ride options</h5>
+
+                    <p>
+                        Find the ride that works for you with
+                        different options to choose from.
+                    </p>
+
+                    <button class="btn btn-dark">Search ride options</button>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <div class="feature-card">
+
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4"
+                        alt="Uber airports">
+
+                    <h5 class="fw-bold mt-3">700+ airports</h5>
+
+                    <p>
+                        Get a convenient ride to and from
+                        airports across many locations.
+                    </p>
+
+                    <button class="btn btn-dark">Search airports</button>
+
+                </div>
+
+            </div>
+
+            <div class="col-12 col-md-4">
+
+                <div class="feature-card">
+
+                    <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390"
+                        alt="Cities">
+
+                    <h5 class="fw-bold mt-3">15,000+ cities</h5>
+
+                    <p>
+                        Explore destinations and discover
+                        convenient ways to travel.
+                    </p>
+
+                    <button class="btn btn-dark">Search cities</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Business Section -->
+    <div class="black-section">
+
+        <div class="container">
+
+            <div class="row align-items-center">
+
+                <div class="col-12 col-md-6">
+
+                    <h1 class="fw-bold">Looking for business solutions?</h1>
+
+                    <p>
+                        Get information about how companies
+                        manage their business travel with Uber.
+                    </p>
+
+                    <ul>
+                        <li>Business travel</li>
+                        <li>Corporate rides</li>
+                        <li>Meal programs</li>
+                        <li>Employee transportation</li>
+                    </ul>
+
+                    <button class="btn btn-light rounded-pill px-4">
+                        Get started
+                    </button>
+
+                </div>
+
+                <div class="col-12 col-md-6">
+
+                    <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72"
+                        alt="Business solutions">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="container py-5 faq-section">
+
+        <h2 class="section-title">Frequently asked questions</h2>
+
+        <div class="accordion" id="faqAccordion">
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faqOne">
+
+                        Can I reserve a ride before travelling?
+
+                    </button>
+
+                </h2>
+
+                <div id="faqOne" class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+                        Yes. You can schedule a ride in advance
+                        using the Reserve option.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faqTwo">
+
+                        Can I rent a car using Uber?
+
+                    </button>
+
+                </h2>
+
+                <div id="faqTwo" class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+                        You can check the available rental
+                        services in the Uber application.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faqThree">
+
+                        Can I request a ride that picks up friends?
+
+                    </button>
+
+                </h2>
+
+                <div id="faqThree" class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+                        You can coordinate pickup locations
+                        with friends when planning a ride.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faqFour">
+
+                        Can I request a taxi on Uber?
+
+                    </button>
+
+                </h2>
+
+                <div id="faqFour" class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+                        Available ride types depend on your
+                        location and the services offered there.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <h2 class="accordion-header">
+
+                    <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faqFive">
+
+                        Is there an Uber ride option for five people?
+
+                    </button>
+
+                </h2>
+
+                <div id="faqFive" class="accordion-collapse collapse"
+                    data-bs-parent="#faqAccordion">
+
+                    <div class="accordion-body">
+                        Check the vehicle capacity and ride
+                        options available in your area.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Download Section -->
+    <div class="download-section">
+
+        <div class="container">
+
+            <h2 class="section-title">Do more in the app</h2>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-md-6">
+
+                    <div class="download-card">
+
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.uber.com/"
+                            alt="Uber QR code">
+
+                        <div>
+                            <h5 class="fw-bold">Download the Uber app</h5>
+                            <p>Scan to download</p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right ms-auto"></i>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6">
+
+                    <div class="download-card">
+
+                        <div class="bg-dark text-white rounded p-3 fs-3">
+                            Uber
+                        </div>
+
+                        <div>
+                            <h5 class="fw-bold">Sign up to ride</h5>
+                            <p>Start your journey with Uber</p>
+                        </div>
+
+                        <i class="fa-solid fa-arrow-right ms-auto"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+
+        <div class="container">
+
+            <h3 class="fw-bold mb-4">Uber</h3>
+
+            <p class="mb-5">Visit Help Center</p>
+
+            <!-- Footer Four Columns -->
+            <div class="row row-cols-2 row-cols-md-4 g-4">
+
+                <div class="col">
+
+                    <h5>Company</h5>
+
+                    <a href="#">About us</a>
+                    <a href="#">Our offerings</a>
+                    <a href="#">Newsroom</a>
+                    <a href="#">Investors</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Uber One</a>
+
+                </div>
+
+                <div class="col">
+
+                    <h5>Products</h5>
+
+                    <a href="#">Ride</a>
+                    <a href="#">Drive</a>
+                    <a href="#">Eat</a>
+                    <a href="#">Uber for Business</a>
+                    <a href="#">Uber Freight</a>
+                    <a href="#">Gift cards</a>
+                    <a href="#">Uber Health</a>
+                    <a href="#">Uber Advertising</a>
+
+                </div>
+
+                <div class="col">
+
+                    <h5>Global citizenship</h5>
+
+                    <a href="#">Safety</a>
+                    <a href="#">Sustainability</a>
+
+                </div>
+
+                <div class="col">
+
+                    <h5>Travel</h5>
+
+                    <a href="#">Reserve</a>
+                    <a href="#">Airports</a>
+                    <a href="#">Hotels</a>
+                    <a href="#">Cities</a>
+
+                </div>
+
+            </div>
+
+            <!-- Social Icons and Location -->
+            <div class="row align-items-center mt-5 g-3">
+
+                <div class="col-12 col-md-6">
+
+                    <div class="d-flex">
+
+                        <a href="#" class="footer-icon">
+                            <i class="fa-brands fa-linkedin"></i>
+                        </a>
+
+                        <a href="#" class="footer-icon">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                        <a href="#" class="footer-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#" class="footer-icon">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="col-12 col-md-6 text-md-end">
+
+                    <a href="#" class="footer-button d-inline-block me-2">
+                        <i class="fa-solid fa-globe me-2"></i>English
+                    </a>
+
+                    <a href="#" class="footer-button d-inline-block">
+                        <i class="fa-solid fa-location-dot me-2"></i>Vijayawada
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- App Store Images -->
+            <div class="row mt-5">
+
+                <div class="col-12">
+
+                    <a href="#" class="d-inline-block me-2">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                            class="store-image" alt="Get it on Google Play">
+                    </a>
+
+                    <a href="#" class="d-inline-block">
+                        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
+                            class="store-image" alt="Download on App Store">
+                    </a>
+
+                </div>
+
+            </div>
+
+            <hr class="my-5">
+
+            <!-- Copyright -->
+            <div class="d-flex justify-content-between footer-bottom">
+
+                <p>© 2026 Uber Technologies Inc.</p>
+
+                <div class="d-flex gap-4">
+
+                    <a href="#">Privacy</a>
+
+                    <a href="#">Accessibility</a>
+
+                    <a href="#">Terms</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Fixed Bottom See Prices Bar -->
+    <div class="fixed-price-bar">
+
+        <button type="button">
+            See prices
+        </button>
+
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
